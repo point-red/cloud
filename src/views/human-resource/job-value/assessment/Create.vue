@@ -140,6 +140,7 @@
                   <tr
                     :key="index"
                     slot="p-body"
+                    v-if="row.criteria.criteria_factor !== 'tidak perlu diisi'"
                   >
                     <td>{{ row.criteria.criteria_factor }}</td>
                     <td class="text-center">
@@ -436,8 +437,10 @@ export default {
       let canFinalize = true
       if (this.form.status === 'completed') {
         for (const score of this.form.scores) {
-          if (score.value === null || score.value === 0) {
-            canFinalize = false
+          if (score.criteria_id !== 40) {
+            if (score.value === null || score.value === 0) {
+              canFinalize = false
+            }
           }
         }
       }
@@ -545,15 +548,17 @@ export default {
             isCategoryRow = true
           }
 
-          this.form.scores.push({
-            criteria_id: criteria.id,
-            criteria: criteria,
-            description: null,
-            score: 0,
-            value: null,
-            note: null,
-            isCategoryRow
-          })
+          if (criteria.id != 40) {
+            this.form.scores.push({
+              criteria_id: criteria.id,
+              criteria: criteria,
+              description: null,
+              score: 0,
+              value: null,
+              note: null,
+              isCategoryRow
+            })
+          }
         }
       }).catch(error => {
         this.isLoading = false
