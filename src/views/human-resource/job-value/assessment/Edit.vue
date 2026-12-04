@@ -122,6 +122,7 @@
                     </td>
                   </tr>
                   <tr
+                    v-if="row.criteria.criteria_factor !== 'tidak perlu diisi'"
                     :key="index"
                     slot="p-body"
                   >
@@ -395,8 +396,10 @@ export default {
       let canFinalize = true
       if (this.form.status === 'completed') {
         for (const score of this.form.scores) {
-          if (score.value === null || score.value === 0) {
-            canFinalize = false
+          if (score.criteria_id !== 40) {
+            if (score.value === null || score.value === 0) {
+              canFinalize = false
+            }
           }
         }
       }
@@ -468,26 +471,30 @@ export default {
           }
 
           if (index !== -1) {
-            this.form.scores.push({
-              id: this.form.existing_scores[index].id,
-              criteria_id: criteria.id,
-              criteria: criteria,
-              description: this.form.existing_scores[index].description,
-              score: this.form.existing_scores[index].score,
-              value: this.form.existing_scores[index].value,
-              note: this.form.existing_scores[index].note,
-              isCategoryRow
-            })
+            if (criteria.id != 40) {
+              this.form.scores.push({
+                id: this.form.existing_scores[index].id,
+                criteria_id: criteria.id,
+                criteria: criteria,
+                description: this.form.existing_scores[index].description,
+                score: this.form.existing_scores[index].score,
+                value: this.form.existing_scores[index].value,
+                note: this.form.existing_scores[index].note,
+                isCategoryRow
+              })
+            }
           } else {
-            this.form.scores.push({
-              criteria_id: criteria.id,
-              criteria: criteria,
-              description: null,
-              score: 0,
-              value: 0,
-              note: null,
-              isCategoryRow
-            })
+            if (criteria.id != 40) {
+              this.form.scores.push({
+                criteria_id: criteria.id,
+                criteria: criteria,
+                description: null,
+                score: 0,
+                value: 0,
+                note: null,
+                isCategoryRow
+              })
+            }
           }
         }
       }).catch(error => {
